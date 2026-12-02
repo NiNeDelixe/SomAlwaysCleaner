@@ -1,10 +1,24 @@
 #ifndef NOTIFICATION_H
 #define NOTIFICATION_H
 
-#include <Windows.h>
+#include "core.h"
+
 #include <string>
 
-void startNotification(std::wstring notification_tip, std::wstring notification_title, std::wstring notice_content);
+class Notification
+{
+public:
+    Notification() {}
+    ~Notification() {}
+
+public:
+    void startNotification(std::wstring notification_tip, std::wstring notification_title, std::wstring notice_content);
+
+private:
+    
+};
+
+
 
 
 #endif /*!NOTIFICATION_H*/

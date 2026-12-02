@@ -1,9 +1,10 @@
 #ifndef DELETER_H
 #define DELETER_H
 
+#include "core.h"
+
 #include <iostream>
 #include <string>
-#include <Windows.h>
 #include <vector>
 #include <filesystem>
 
@@ -14,11 +15,11 @@
 const std::string CONFIGNAME = "config";
 
 /*
-Список ошибок:
-0 - Очистка удачна
-1 - Не удалось открыть папку
--1 - Не удалось удалить файл
-2 - Папка пуста
+пїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅ:
+0 - пїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅ
+1 - пїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅ
+-1 - пїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅ
+2 - пїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅ
 */
 int cleanDirectory(const std::string& directory_path, int year = 0, int month = 0, int day = 7);
 

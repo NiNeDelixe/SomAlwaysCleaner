@@ -1,33 +1,39 @@
 #include "Notification.h"
 
-void startNotification(std::wstring notification_tip, std::wstring notification_title, std::wstring notice_content)
+void Notification::startNotification(std::wstring notification_tip, std::wstring notification_title, std::wstring notice_content)
 {
-    // Инициализация структуры NOTIFYICONDATA
+#ifdef WIN32
+    // пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ NOTIFYICONDATA
     NOTIFYICONDATA nid = {};
     nid.cbSize = sizeof(NOTIFYICONDATA);
-    nid.hWnd = GetConsoleWindow(); // Хендл окна, на котором будет отображаться иконка
-    nid.uID = 1; // Уникальный идентификатор уведомления
-    nid.uFlags = NIF_ICON | NIF_TIP | NIF_MESSAGE; // Флаги
-    nid.uCallbackMessage = WM_USER + 1; // Кастомное сообщение для обработки кликов
+    nid.hWnd = GetConsoleWindow(); // пїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅ, пїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅ
+    nid.uID = 1; // пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ
+    nid.uFlags = NIF_ICON | NIF_TIP | NIF_MESSAGE; // пїЅпїЅпїЅпїЅпїЅ
+    nid.uCallbackMessage = WM_USER + 1; // пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅ
     //nid.hIcon;
 
-    // Загрузка и установка иконки
+    // пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅ
     nid.hIcon = LoadIcon(NULL, IDI_INFORMATION);
-    lstrcpy(nid.szTip, notification_tip.c_str()); // Текст подсказки
+    lstrcpy(nid.szTip, notification_tip.c_str()); // пїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ
 
-    // Добавление иконки в область уведомлений
+    // пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅ пїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ
     Shell_NotifyIcon(NIM_ADD, &nid);
 
-    // Отображение уведомления
+    // пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ
     nid.uFlags = NIF_INFO;
     lstrcpy(nid.szInfoTitle, notification_title.c_str());
     lstrcpy(nid.szInfo, notice_content.c_str());
     nid.dwInfoFlags = NIIF_INFO;
     Shell_NotifyIcon(NIM_MODIFY, &nid);
 
-    // Задержка для отображения уведомления
+    // пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ
     Sleep(5000);
 
-    // Удаление иконки из области уведомлений
+    // пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ
     Shell_NotifyIcon(NIM_DELETE, &nid);
+
+#else
+
+
+#endif
 }

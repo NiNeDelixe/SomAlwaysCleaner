@@ -2,8 +2,9 @@
 #define TIME_H
 
 
+#include "core.h"
+
 #include <string>
-#include <Windows.h>
 #include <vector>
 #include <iostream>
 #include <ctime>
