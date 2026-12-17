@@ -6,7 +6,17 @@
 #include <filesystem>
 #include <iostream>
 
+class Files
+{
+public:
+    Files() {}
+    ~Files() {}
 
-std::vector<std::filesystem::path> getFilesInDirecotry(const std::string& path_directory);
+public:
+    static std::vector<std::filesystem::path> getFilesInDirecotry(const std::string& path_directory);
+
+private:
+
+};
 
 #endif /*!FILES_H*/

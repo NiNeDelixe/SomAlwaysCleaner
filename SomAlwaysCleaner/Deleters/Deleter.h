@@ -14,14 +14,24 @@
 
 const std::string CONFIGNAME = "config";
 
-/*
-������ ������:
-0 - ������� ������
-1 - �� ������� ������� �����
--1 - �� ������� ������� ����
-2 - ����� �����
-*/
-int cleanDirectory(const std::string& directory_path, int year = 0, int month = 0, int day = 7);
+class Deleter
+{
+public:
+    Deleter() {}
+    ~Deleter() {}
+
+public:
+    /*
+    ������ ������:
+    0 - ������� ������
+    1 - �� ������� ������� �����
+    -1 - �� ������� ������� ����
+    2 - ����� �����
+    */
+    static int cleanDirectory(const std::string& directory_path, int year = 0, int month = 0, int day = 7);
+
+private:
+};
 
 //bool deleteFileFromJson(const std::string& file, const std::string& config_path = "");
 

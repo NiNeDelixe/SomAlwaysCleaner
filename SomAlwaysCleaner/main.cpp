@@ -15,7 +15,7 @@ int main(int argc, char* argv[])
 	if (argv[1])
 	{
 		std::cout << "start Cleaning" << std::endl;
-		int status = cleanDirectory(argv[1], std::stoi(argv[2]), std::stoi(argv[3]), std::stoi(argv[4]));
+		int status = Deleter::cleanDirectory(argv[1], std::stoi(argv[2]), std::stoi(argv[3]), std::stoi(argv[4]));
 		if (status == 0)
 		{
 			std::cout << "Cleaning completed" << std::endl;
@@ -32,7 +32,7 @@ int main(int argc, char* argv[])
 	else
 	{
 		argcError(0, argv, "folder in command is emtpy");
-		startNotification(L"Отсутствует директория в команде", L"Ошибка запуска", L"Отсутствует директория в команде");
+		Notification::startNotification(L"Отсутствует директория в команде", L"Ошибка запуска", L"Отсутствует директория в команде");
 		return 1;
 	}
 	return 0;

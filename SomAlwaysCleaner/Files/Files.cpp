@@ -1,6 +1,6 @@
-#include "Files.h"
+п»ї#include "Files.h"
 
-std::vector<std::filesystem::path> getFilesInDirecotry(const std::string& path_directory)
+std::vector<std::filesystem::path> Files::getFilesInDirecotry(const std::string& path_directory)
 {
     std::string folder_path = path_directory;
     std::vector<std::filesystem::path> file_names;
@@ -23,7 +23,7 @@ std::vector<std::filesystem::path> getFilesInDirecotry(const std::string& path_d
     }
     else
     {
-        std::cerr << "Не удалось открыть папку." << std::endl;
+        std::cerr << "Error while deleting file." << std::endl;
         file_names.push_back("");
         return file_names;
     }

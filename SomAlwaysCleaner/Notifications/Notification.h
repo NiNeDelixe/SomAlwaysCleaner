@@ -12,7 +12,7 @@ public:
     ~Notification() {}
 
 public:
-    void startNotification(std::wstring notification_tip, std::wstring notification_title, std::wstring notice_content);
+    static void startNotification(std::wstring notification_tip, std::wstring notification_title, std::wstring notice_content);
 
 private:
     

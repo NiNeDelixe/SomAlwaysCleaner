@@ -1,8 +1,8 @@
-#include "Deleter.h"
+п»ї#include "Deleter.h"
 
 
 
-int cleanDirectory(const std::string& directory_path, int year, int month, int day)
+int Deleter::cleanDirectory(const std::string& directory_path, int year, int month, int day)
 {
     std::string direcotry;
     if (directory_path != "")
@@ -11,19 +11,19 @@ int cleanDirectory(const std::string& directory_path, int year, int month, int d
     }
 
 
-    std::vector<std::filesystem::path> files = getFilesInDirecotry(direcotry);
+    std::vector<std::filesystem::path> files = Files::getFilesInDirecotry(direcotry);
 
     if (files.size() == 1)
     {
         if (files[0] == "")
         {
-            startNotification(L"Не удалось открыть папку", L"Ошибка считывания", L"Не удалось открыть папку");
+            Notification::startNotification(L"пїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅ", L"пїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ", L"пїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅ");
             return 1;
         }
     }
     if (files.empty())
     {
-        //startNotification(L"Не удалось открыть папку", L"Ошибка удаления", L"Не удалось открыть папку");
+        //startNotification(L"пїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅ", L"пїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ", L"пїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅ");
         std::cerr << "Folder is empty" << std::endl;
         return 2;
     }
@@ -36,8 +36,16 @@ int cleanDirectory(const std::string& directory_path, int year, int month, int d
     for (auto& file : files)
     {
         CleanerFileTimes time = getFileTime(direcotry + file.filename().string());
+        CleanerDateTime tife;
 
-        CleanerDateTime tife = normaliseTime(&time[0], true, true, true, false, false, LOCALE_USER_DEFAULT);
+        #if defined(SAC_WIN)
+        wchar_t locale[LOCALE_NAME_MAX_LENGTH] = {};
+        if (GetUserDefaultLocaleName(locale, LOCALE_NAME_MAX_LENGTH) > 0) 
+        {
+            tife = normaliseTime(&time[0], true, true, true, false, false, LOCALE_USER_DEFAULT);
+        }
+        #endif
+        
 
         uintmax_t status{};
         bool delete_json_file = false;
@@ -64,7 +72,7 @@ int cleanDirectory(const std::string& directory_path, int year, int month, int d
 
         if (status == false)
         {
-            startNotification(L"Не удалось удалить файл", L"Ошибка удаления", L"Не удалось удалить файл");
+            Notification::startNotification(L"пїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅ", L"пїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ", L"пїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅ");
             continue;
             //return -1;
         }

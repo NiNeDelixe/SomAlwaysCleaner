@@ -1,6 +1,8 @@
 #include "Time.h"
 
-CleanerStringDateTime normaliseStringTime(const FILETIME* pFT, bool bSeconds, bool bDate, bool bTime, bool bLongDate, bool bMilliSec, LCID Locale)
+
+#ifdef SAC_WIN
+CleanerStringDateTime normaliseStringTime(const FileTime* pFT, bool bSeconds, bool bDate, bool bTime, bool bLongDate, bool bMilliSec, LCID Locale)
 {
     CleanerStringDateTime formattedDateTime;
 
@@ -42,7 +44,7 @@ CleanerStringDateTime normaliseStringTime(const FILETIME* pFT, bool bSeconds, bo
     return formattedDateTime;
 }
 
-CleanerDateTime normaliseTime(const FILETIME* pFT, bool bSeconds, bool bDate, bool bTime, bool bLongDate, bool bMilliSec, LCID Locale)
+CleanerDateTime normaliseTime(const FileTime* pFT, bool bSeconds, bool bDate, bool bTime, bool bLongDate, bool bMilliSec, LCID Locale)
 {
 
     CleanerDateTime formattedDateTime{};
@@ -91,6 +93,7 @@ CleanerDateTime normaliseTime(const FILETIME* pFT, bool bSeconds, bool bDate, bo
 
     return formattedDateTime;
 }
+#endif
 
 std::string formatMilliseconds(int milliseconds, bool includeLabel)
 {
@@ -103,8 +106,9 @@ std::string formatMilliseconds(int milliseconds, bool includeLabel)
 
 CleanerFileTimes getFileTime(const std::string& file)
 {
-    FILETIME creationTime, writeTime, accessTime;
+    FileTime creationTime, writeTime, accessTime;
 
+    #ifdef SAC_WIN
     WIN32_FIND_DATAA findFileData;
     HANDLE fileHandle = FindFirstFileA(file.c_str(), &findFileData);
 
@@ -118,12 +122,14 @@ CleanerFileTimes getFileTime(const std::string& file)
     }
     else
     {
-        std::cerr << "Не удалось открыть файл." << std::endl;
-        return std::vector<FILETIME>();
+        std::cerr << "пїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅ." << std::endl;
+        return CleanerFileTimes();
     }
+    #elif defined(SAC_UNIX)
+    
+    #endif
 
-    std::vector<FILETIME> ret = { creationTime, writeTime, accessTime };
-    return ret;
+    return { creationTime, writeTime, accessTime, {} };
 }
 
 //CleanerFileTimes getFileTimeFromConfig(const std::string& file, const std::string& config_file)
@@ -170,13 +176,14 @@ CleanerStringDateTime getStringSystemDateTime()
     time_t now = time(0);
 
     tm ltm{};
+    #ifdef SAC_WIN
     localtime_s(&ltm, &now);
+    #endif
 
-    CleanerStringDateTime result;
-    result.push_back(std::to_string(ltm.tm_mday) + '.' + (((1 + ltm.tm_mon) >= 9) ? std::to_string(1 + ltm.tm_mon) : '0' + std::to_string(1 + ltm.tm_mon)) + '.' + std::to_string(1900 + ltm.tm_year));
-    result.push_back(std::to_string(ltm.tm_hour) + ':' + std::to_string(ltm.tm_min) + ':' + std::to_string(ltm.tm_sec));
+    std::string date = std::to_string(ltm.tm_mday) + '.' + (((1 + ltm.tm_mon) >= 9) ? std::to_string(1 + ltm.tm_mon) : '0' + std::to_string(1 + ltm.tm_mon)) + '.' + std::to_string(1900 + ltm.tm_year);
+    std::string time = std::to_string(ltm.tm_hour) + ':' + std::to_string(ltm.tm_min) + ':' + std::to_string(ltm.tm_sec);
 
-    return result;
+    return {date, time, ""};
 }
 
 CleanerDateTime getSystemDateTime()
@@ -185,7 +192,9 @@ CleanerDateTime getSystemDateTime()
     time_t now = time(0);
 
     tm ltm{};
+    #ifdef SAC_WIN
     localtime_s(&ltm, &now);
+    #endif
 
     return ltm;
 }

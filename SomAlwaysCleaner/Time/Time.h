@@ -9,14 +9,27 @@
 #include <iostream>
 #include <ctime>
 #include <cmath>
+#include <tuple>
+#include <optional>
 
 
+
+
+// //creationTime, writeTime, accessTime, addedtime(optional)
+// using CleanerFileTimes = std::vector<FILETIME>;
+// //date, time, miliseconds
+// using CleanerStringDateTime = std::vector<std::string>;
+
+#ifdef SAC_WIN
+using FileTime = FILETIME;
+#else
+using FileTime = int;
+#endif
 
 //creationTime, writeTime, accessTime, addedtime(optional)
-using CleanerFileTimes = std::vector<FILETIME>;
+using CleanerFileTimes = std::tuple<FileTime, FileTime, FileTime, std::optional<FileTime>>;
 //date, time, miliseconds
-using CleanerStringDateTime = std::vector<std::string>;
-
+using CleanerStringDateTime = std::tuple<std::string, std::string, std::string>;
 
 
 
@@ -24,15 +37,18 @@ struct CleanerTime : public tm
 {
 	CleanerTime(tm time);
 	CleanerTime() = default;
+
 	int milisecnds;
 };
 
 using CleanerDateTime = CleanerTime;
 
 
-CleanerStringDateTime normaliseStringTime(const FILETIME* pFT, bool bSeconds, bool bDate, bool bTime, bool bLongDate, bool bMilliSec, LCID Locale);
+#ifdef SAC_WIN
+CleanerStringDateTime normaliseStringTime(const FileTime* pFT, bool bSeconds, bool bDate, bool bTime, bool bLongDate, bool bMilliSec, LCID Locale);
 
-CleanerDateTime normaliseTime(const FILETIME* pFT, bool bSeconds, bool bDate, bool bTime, bool bLongDate, bool bMilliSec, LCID Locale);
+CleanerDateTime normaliseTime(const FileTime* pFT, bool bSeconds, bool bDate, bool bTime, bool bLongDate, bool bMilliSec, LCID Locale);
+#endif
 
 
 std::string formatMilliseconds(int milliseconds, bool includeLabel);
